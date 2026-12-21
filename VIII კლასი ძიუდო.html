@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ka" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ძიუდოს სასწავლო პროგრამა - VIII კლასი</title>
+  <!-- Google Fonts: Noto Sans Georgian -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Georgian"', 'sans-serif'],
+          },
+          colors: {
+            paper: '#f7f5f0',
+            ink: '#1c1917',
+            inkLight: '#44403c',
+            crimson: '#991b1b',
+            stoneBorder: '#d6d3d1'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Georgian', sans-serif;
+      background-color: #f7f5f0;
+      color: #1c1917;
+    }
+    .tech-btn {
+      color: #1d4ed8;
+      font-weight: 600;
+      border-bottom: 1.5px dashed #991b1b;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      padding: 0 2px;
+      border-radius: 2px;
+      background: transparent;
+      display: inline;
+      text-align: left;
+    }
+    .tech-btn:hover {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border-bottom-style: solid;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #e7e5e4; }
+    ::-webkit-scrollbar-thumb { background: #a8a29e; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #78716c; }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.97) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate { animation: modalIn 0.18s ease-out forwards; }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-white">
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden sticky top-0 z-40 bg-ink text-paper px-4 py-3 flex items-center justify-between shadow-md border-b border-stone-700">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-full bg-crimson flex items-center justify-center font-bold text-sm text-white">柔</div>
+      <span class="font-bold text-sm tracking-wide">ძიუდო • VIII კლასი</span>
+    </div>
+    <button id="mobileMenuBtn" type="button" class="p-2 rounded-lg bg-stone-800 hover:bg-stone-700 transition focus:outline-none" aria-label="მენიუს გახსნა">
+      <span class="block w-5 h-0.5 bg-paper mb-1"></span>
+      <span class="block w-5 h-0.5 bg-paper mb-1"></span>
+      <span class="block w-5 h-0.5 bg-paper"></span>
+    </button>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm" id="drawerBackdrop"></div>
+    <aside class="fixed left-0 top-0 bottom-0 w-72 bg-ink text-paper p-5 overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-stone-700">
+        <span class="font-bold text-base">სარჩევი</span>
+        <button id="closeDrawerBtn" type="button" class="px-2 py-1 rounded bg-stone-800 hover:bg-stone-700 text-xs">✕</button>
+      </div>
+      <nav id="mobileNavLinks" class="space-y-1 text-sm"></nav>
+    </aside>
+  </div>
+
+  <!-- Layout -->
+  <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row min-h-screen">
+
+    <!-- Desktop Sticky Sidebar -->
+    <aside class="hidden lg:block w-80 shrink-0 bg-ink text-stone-200 border-r border-stone-800 sticky top-0 h-screen overflow-y-auto">
+      <div class="p-6">
+        <div class="flex items-center gap-3 mb-6 pb-5 border-b border-stone-700">
+          <div class="w-10 h-10 rounded-full bg-crimson flex items-center justify-center text-white font-extrabold text-lg">柔</div>
+          <div>
+            <h1 class="font-extrabold text-white text-base leading-tight">ძიუდოს პროგრამა</h1>
+            <p class="text-xs text-stone-400 mt-0.5">VIII კლასი • ტექსტური ცნობარი</p>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <label for="sidebarSearch" class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-2">ტექნიკის ძიება</label>
+          <input type="text" id="sidebarSearch" placeholder="მაგ: მოგვერდი, კისრული..."
+            class="w-full bg-stone-800 text-white placeholder-stone-400 text-sm rounded-xl px-3 py-2.5 border border-stone-700 focus:outline-none focus:ring-2 focus:ring-crimson">
+        </div>
+
+        <nav id="desktopNavLinks" class="space-y-1 text-sm font-medium"></nav>
+
+        <div class="mt-8 p-4 rounded-xl bg-stone-800/70 border border-stone-700 text-xs text-stone-300 leading-relaxed">
+          ტექსტში <span class="text-blue-400 border-b border-dashed border-red-400">ხაზგასმულ ილეთებზე</span> დაჭერით გაიხსნება დეტალური განმარტება (ქართული/იაპონური დასახელება, სდს, შესრულება და დაცვა).
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0">
+
+      <!-- Hero -->
+      <section class="bg-ink text-paper border-b-4 border-crimson">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+          <div class="inline-block px-3 py-1 rounded-full bg-crimson/20 border border-crimson/50 text-red-200 text-xs font-semibold mb-4">
+            სასწავლო-მეთოდური დოკუმენტი
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            ძიუდოს სასწავლო პროგრამა
+            <span class="block text-red-400 mt-1">VIII კლასი</span>
+          </h1>
+          <p class="mt-4 text-stone-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            სრული თეორიული და პრაქტიკული სახელმძღვანელო: ძიუდოს ისტორია, ეტიკეტი („რეი“), დგომები, ვარდნის ტექნიკა, დგომსა და ჩოქბჯენში ჭიდაობა, კომბინაციები და ტექნიკის ინტერაქტიული ცნობარი.
+          </p>
+        </div>
+      </section>
+
+      <!-- Document Body -->
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 py-10 space-y-12">
+
+        <!-- 1. შესავალი -->
+        <section id="intro" class="scroll-mt-20">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-9 h-9 rounded-lg bg-ink text-paper flex items-center justify-center font-bold">1</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">შესავალი</h2>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-stoneBorder p-6 sm:p-8 space-y-4 leading-relaxed text-inkLight text-[15px] sm:text-base">
+            <p>
+              ძიუდოს სამშობლო იაპონიაა, მისი დამაარსებელია <strong>ძიგარო კანო</strong>. ძიუდოს დაბადების წლად ითვლება <strong>1882 წ.</strong>; როდესაც კანოს მოსწავლეებმა დაამარცხეს ტრადიციული ორთაბრძოლების მიმდევრები ოფიციალურ შეჯიბრში და ამით დაამტკიცეს კანოს მიერ შემუშავებული ორთაბრძოლის უპირატესობა. ძიუდოს ტექნიკა არ შეიცავდა მოვარჯიშეთა ჯანმრთელობისათვის სახიფათო მოქმედებებს. ძიუდო სწრაფად გავრცელდა მთელ ქვეყანაში და გახდა ერთ-ერთი საუკეთესო საშუალება მოზარდი ახალგაზრდობის ფიზიკური და ზნეობრივი აღზრდისათვის. ძიგარო კანოს მოსწავლეებმა გაიტანეს ძიუდო იაპონიის საზღვრებს გარეთ და ამ სახეობამ დაიწყო სწრაფი განვითარება მთელ მსოფლიოში. ამჟამად ძიუდო კულტივირებულია მსოფლიოს ორასამდე ქვეყანაში.
+            </p>
+            <p>
+              ორმოცდაათ წელზე მეტია, რაც სპორტის ამ სახეობამ საქართველოში ოფიციალურად ფეხი მოიკიდა. ამ დროის განმავლობაში სპორტსმენებმა, მწვრთნელებმა და მეცნიერებმა ბევრი რამ გააკეთეს ძიუდოს პოპულარიზაციისა და პროპაგანდის საქმეში. ძიუდო თავისი სტილით და ტექნიკით ახლოს არის ქართულ ჭიდაობასთან, ეს კი განაპირობებს ქართველი ფალავნების მაღალ და სტაბილურ შედეგებს საერთაშორისო სარბიელზე. 1962 წლიდან დღემდე ქართველმა ძიუდოს ოსტატებმა ევროპის, მსოფლიო ჩემპიონატებსა და ოლიმპიურ თამაშებზე მრავალი უმაღლესი ჯილდო მოიპოვეს.
+            </p>
+
+            <div class="bg-paper border-l-4 border-crimson rounded-r-xl p-4 sm:p-5">
+              <h3 class="font-bold text-ink text-sm uppercase tracking-wider mb-2">გამოჩენილი ქართველი ფალავნები</h3>
+              <p class="text-sm leading-relaxed text-inkLight">
+                მთელ მსოფლიოს მოედო დიდ საერთაშორისო შეჯიბრებებზე გამარჯვებულ ქართველ ფალავანთა — ა. კიკნაძის, ფ. ჩიქვილაძის, ა. ქიბროწაშვილის, შ. ჩოჩიშვილის, თ. ხუბულურის, გ. ონაშვილის, ჯ. ნიჟარაძის, შ. ხაბარელის, <strong>დ. ხახალეიშვილის</strong>, კ. კურტანიძის, ა. ტოტიკაშვილის, ი. ცირეკიძის, <strong>ლ. შავდათუაშვილის, ლ. ბექაურის, ა. ჭრიკიშვილის, ვ. ლიპარტელიანის, გ. თუშიშვილის, ლ. ჩხვიმიანის, ტ. გრიგალაშვილის, გ. სარდალაშვილის, ი. სულამანიძის, ე. ლიპარტელიანის</strong> და სხვათა სახელები.
+              </p>
+            </div>
+
+            <p>
+              აღსანიშნავია, რომ საქართველოში დღითი დღე იზრდება ძიუდოს პოპულარობა. ძიუდო ხასიათდება განსაზღვრული ფილოსოფიური მიდგომებით, პრინციპებითა და ტრადიციებით, რაც მნიშვნელოვნად განსაზღვრავს ამ სახეობის მიმართულებას და მეტ მოთხოვნებს უყენებს სპორტსმენების ქცევის ეთიკას და ესთეტიკას. აქედან გამომდინარე, ძიუდო მიჩნეული უნდა იქნას არა მარტო სპორტის სახეობად, არამედ აღზრდის ერთიან სისტემად.
+            </p>
+            <p>
+              ძიუდოში საგანგებო ყურადღება ენიჭება <strong>ეტიკეტს</strong>; თავის დაკვრას ღრმა შინაარსი გააჩნია; იგი გამოხატავს მისალმებას, მადლიერებას, პატივისცემას ადამიანის ან სავარჯიშო ადგილის მიმართ. ძიუდოში თავის დაკვრა მიღებულია საჭიდაო დარბაზში შესვლის, ტატამზე გასვლის, აგრეთვე ტატამიდან გამოსვლის დროს. ამგვარად ესალმებიან მწვრთნელებს, მსაჯს, პარტნიორს ორთაბრძოლის დაწყების წინ და დამთავრების შემდეგ. გარდა ამისა, ძიუდოში არსებობს კარგი ტრადიცია — ყოველი ვარჯიშის დაწყებისას და დამთავრების შემდეგ ძიუდოისტები თავს ხრიან თავ-თავიანთი სახელმწიფოს დროშის წინ. დგომში თავდახრისას დიდი მნიშვნელობა აქვს იმ მოთხოვნას, რომ დახრისას თავი, კისერი და ზურგი უნდა შეადგენდეს სწორ ხაზს, ხელები მოთავსებული უნდა იყოს წინ-გვერდით. თავდახრის მთავარი და ეთიკური კულტურის განმსაზღვრელი პირობაა ორივე მხარის სინქრონული მოძრაობა. ამ უბრალო მოთხოვნის შესრულება შესაძლოა ძიუდოისტებს საკმაოდ გაუჭირდეთ ვარჯიშზე ან შეჯიბრებაზე ემოციური აღგზნების დროს. ამას კი დიდი მნიშვნელობა აქვს სწორედ ასეთ პირობებში, როდესაც სპორტსმენი საკუთარი ემოციების ფლობის უნარს ამჟღავნებს. ჯგუფური თავდახრის შესრულება <strong>„რეი“-ს</strong> შეძახების შემდეგ ხდება. თუ საწვრთნო პროცესი ჩოქბჯენში წარმოებს, თავის დაკვრა მუხლდაჩოქილ მდგომარეობაში სრულდება, დგომში ვარჯიშის დროს კი თავდახრა ფეხზე მდგარ მდგომარეობაში ხდება. ძიუდო ტანსაცმლით ჭიდაობაა. ძიუდოისტთა ტანსაცმელი <strong>„ძიუდოგი“</strong> წარმოადგენს იაპონური ყოველდღიური ნაციონალური ტანსაცმლის ესთეტიკისა და ჰიგიენის მოთხოვნებთან შესაბამისობითაც.
+            </p>
+          </div>
+        </section>
+
+        <!-- 2. სასწავლო პროგრამა -->
+        <section id="curriculum" class="scroll-mt-20">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-9 h-9 rounded-lg bg-crimson text-white flex items-center justify-center font-bold">2</span>
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">სასწავლო პროგრამა</h2>
+              <p class="text-sm text-stone-500">VIII კლასი • 4 ძირითადი პუნქტი</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-stoneBorder shadow-sm flex items-start gap-4">
+              <div class="w-8 h-8 rounded-full bg-paper border border-stoneBorder text-ink font-bold flex items-center justify-center shrink-0">1</div>
+              <div>
+                <h3 class="font-bold text-ink">დაზღვევისა და თვითდაზღვევის ტექნიკის სრულყოფა</h3>
+                <p class="text-xs text-stone-500 mt-1">უკემი — ვარდნის 6 ჯგუფის უსაფრთხო დაუფლება</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-stoneBorder shadow-sm flex items-start gap-4">
+              <div class="w-8 h-8 rounded-full bg-paper border border-stoneBorder text-ink font-bold flex items-center justify-center shrink-0">2</div>
+              <div>
+                <h3 class="font-bold text-ink">ჩავლებისა და წონასწორობიდან გამოყვანის ტექნიკის სრულყოფა</h3>
+                <p class="text-xs text-stone-500 mt-1">კუმი-კატა და კუზუშის 4 ძირითადი პრინციპი</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-stoneBorder shadow-sm flex items-start gap-4">
+              <div class="w-8 h-8 rounded-full bg-paper border border-stoneBorder text-crimson font-bold flex items-center justify-center shrink-0">3</div>
+              <div>
+                <h3 class="font-bold text-ink">დგომში უკუგდებების ტექნიკის შესწავლა</h3>
+                <p class="text-xs text-stone-500 mt-1">ტაჩი-ვაზა: წინ, უკან, თავზემოდან და გადაზნექით გდებები</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-stoneBorder shadow-sm flex items-start gap-4">
+              <div class="w-8 h-8 rounded-full bg-paper border border-stoneBorder text-crimson font-bold flex items-center justify-center shrink-0">4</div>
+              <div>
+                <h3 class="font-bold text-ink">ჩოქბჯენში ჭიდაობის ტექნიკის შესწავლა</h3>
+                <p class="text-xs text-stone-500 mt-1">ნე-ვაზა: შებოჭვები, მტკივნეული და მახრჩობელა ილეთები</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ტექნიკური მომზადება -->
+        <section id="technical" class="scroll-mt-20 space-y-8">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-ink text-paper flex items-center justify-center font-bold">3</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">ტექნიკური მომზადება</h2>
+          </div>
+
+          <!-- 3.1 Stances -->
+          <div id="stances" class="scroll-mt-24 bg-white rounded-2xl border border-stoneBorder shadow-sm p-6 sm:p-8 space-y-4">
+            <h3 class="text-xl font-bold text-ink border-b border-stone-200 pb-3">საწყისი მდგომარეობები, დგომები და დისტანციები</h3>
+            <p class="text-inkLight leading-relaxed text-sm sm:text-base">
+              დგომი შეიძლება იყოს <strong>მაღალი, საშუალო, დაბალი, გამართული, მოხრილი და გადახრილი</strong>. ასევე დგომი არის <strong>ნორმალური, ფართო და ვიწრო</strong>. დგომები იყოფა: <strong>მარჯვენა, ფრონტალურ და მარცხენა</strong> დგომებად. დგომები არის <strong>შემტევი და თავდაცვითი</strong>. ყველაზე მოხერხებული და ხელსაყრელი დგომია ბუნებრივი — ფრონტალური — შემტევი. თითოეულ ძიუდოისტს ინდივიდუალური ტიპის დგომი გააჩნია, რაც დამოკიდებულია მის ფიზიკურ მონაცემებსა და ფსიქომოტორულ თვისებებზე; სწავლების დაწყებით ეტაპზე დაუშვებელია დგომის ტიპის დამახინჯება, რადგან ტექნიკის ელემენტების ინდივიდუალიზაცია შესაძლებელია მხოლოდ ტექნიკური ელემენტის ძირითადი ფორმის სწორად ათვისების შემდეგ.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+              <div class="bg-paper rounded-xl p-4 border border-stoneBorder">
+                <div class="font-bold text-ink mb-1">შორი დისტანცია</div>
+                <p class="text-sm text-inkLight">ხელის ჩავლების და მეტოქესთან კონტაქტის არარსებობა.</p>
+              </div>
+              <div class="bg-paper rounded-xl p-4 border border-stoneBorder">
+                <div class="font-bold text-ink mb-1">საშუალო დისტანცია</div>
+                <p class="text-sm text-inkLight">ხელების ჩავლება პარტნიორის კიმონოს კალთებსა და სახელოებზე.</p>
+              </div>
+              <div class="bg-paper rounded-xl p-4 border border-stoneBorder">
+                <div class="font-bold text-ink mb-1">ახლო დისტანცია</div>
+                <p class="text-sm text-inkLight">ხელის ჩავლება მოწინააღმდეგის ზურგზე კიმონოში, შარვალში ან ქამარში.</p>
+              </div>
+            </div>
+            <p class="text-sm text-stone-600">
+              დგომში ჭიდაობისას დაშვებულია მოჭიდავეების მდგომარეობის იზოლირებული განხილვა: მოიერიშე — <strong>„ტორი“</strong>, თავდამცველი — <strong>„უკე“</strong>.
+            </p>
+          </div>
+
+          <!-- 3.2 Ukemi -->
+          <div id="ukemi" class="scroll-mt-24 bg-white rounded-2xl border border-stoneBorder shadow-sm p-6 sm:p-8">
+            <h3 class="text-xl font-bold text-ink border-b border-stone-200 pb-3 mb-4">დაზღვევა და თვითდაზღვევა (ვარდნის ტექნიკა — 6 ჯგუფი)</h3>
+            <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+              <li class="p-3.5 rounded-xl bg-paper border border-stoneBorder"><strong>1.</strong> წინ ვარდნა</li>
+              <li class="p-3.5 rounded-xl bg-paper border border-stoneBorder"><strong>2.</strong> წინ ვარდნა გადატრიალებით და თვითდაზღვევით, ფეხების საშუალებით</li>
+              <li class="p-3.5 rounded-xl bg-paper border border-stoneBorder"><strong>3.</strong> წინ ვარდნა გადატრიალებით და თვითდაზღვევით, ხელებისა და ფეხების საშუალებით</li>
+              <li class="p-3.5 rounded-xl bg-paper border border-stoneBorder"><strong>4.</strong> უკან ვარდნა თვითდაზღვევით, ორივე ხელის საშუალებით</li>
+              <li class="p-3.5 rounded-xl bg-paper border border-stoneBorder"><strong>5.</strong> უკან ვარდნა თვითდაზღვევით, ერთი ხელის საშუალებით</li>
+              <li class="p-3.5 rounded-xl bg-paper border border-stoneBorder"><strong>6.</strong> გვერდზე ვარდნა (მარჯვნივ ან მარცხნივ)</li>
+            </ol>
+          </div>
+
+          <!-- 3.3 Grips -->
+          <div id="grips" class="scroll-mt-24 bg-white rounded-2xl border border-stoneBorder shadow-sm p-6 sm:p-8">
+            <h3 class="text-xl font-bold text-ink border-b border-stone-200 pb-3 mb-4">ჩავლებები და წონასწორობიდან გამოყვანა (4 ძირითადი პრინციპი)</h3>
+            <ol class="space-y-3 text-sm text-inkLight">
+              <li class="p-3.5 rounded-xl bg-paper border border-stoneBorder"><strong>1.</strong> კიმონოს ნებისმიერ ნაწილში ჩავლებისას ნეკა და არათითი ყოველთვის ერთად უნდა გეჭიროთ. ეცადეთ ცერი იყოს თავისუფლად, ვინაიდან მისი დაძაბვა გადადის არა მარტო ხელზე, არამედ მთელ ტანზეც.</li>
+              <li class="p-3.5 rounded-xl bg-paper border border-stoneBorder"><strong>2.</strong> მოძრაობისას ძალა დაატანეთ მხოლოდ უკანასკნელ მომენტში (შემტევი ან საპასუხო მოქმედებების შესრულებისას).</li>
+              <li class="p-3.5 rounded-xl bg-paper border border-stoneBorder"><strong>3.</strong> მეტოქის სხეულთან მუდმივი კონტაქტისათვის საჭიროა ორთაბრძოლისას მთელი „ლიუფტის“ თითებით თანმიმდევრული მოზიდვა, რათა ყოველი თქვენი მოძრაობა გადაედოს მოწინააღმდეგეს.</li>
+              <li class="p-3.5 rounded-xl bg-paper border border-stoneBorder"><strong>4.</strong> შეძლებისდაგვარად ეცადეთ გააძლიეროთ ჩავლების ძალა მოწინააღმდეგის სხეულის ნაწილებზე დამატებითი შემოჭერით იდაყვის ნაკეცთან ან იღლიის ქვეშ.</li>
+            </ol>
+          </div>
+
+          <!-- 3.4 Standing Wrestling -->
+          <div id="standing" class="scroll-mt-24 bg-white rounded-2xl border border-stoneBorder shadow-sm p-6 sm:p-8 space-y-6">
+            <h3 class="text-xl font-bold text-ink border-b border-stone-200 pb-3">დგომში ჭიდაობა (ტაჩი-ვაზა)</h3>
+
+            <div class="space-y-3">
+              <h4 class="font-bold text-crimson text-sm uppercase tracking-wider">წინ გდებები, მოწინააღმდეგესთან შემოტრიალებით</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder">
+                  <div class="font-bold text-ink mb-1"><button type="button" class="tech-btn" onclick="openTechnique('mogverdi')">მოგვერდი</button> (სახელოს შუა ნაწილში ქვემოდან ჩავლებით)</div>
+                  <p class="text-xs text-inkLight"><strong>სდს:</strong> მეტოქის გამართული ან ოდნავ მოხრილი დგომი და წინ მოძრაობა/მიწოლა.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder">
+                  <div class="font-bold text-ink mb-1"><button type="button" class="tech-btn" onclick="openTechnique('kisruli')">კისრული ვარდნაში</button> (ერთსახელიან ხელზე გადავლებით)</div>
+                  <p class="text-xs text-inkLight"><strong>სდს:</strong> დაბალ, მოხრილ დგომში მყოფი მოწინააღმდეგის წინ მოძრაობა ან მიწოლა.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder">
+                  <div class="font-bold text-ink mb-1"><button type="button" class="tech-btn" onclick="openTechnique('tsina_sarma')">წინა სარმა</button></div>
+                  <p class="text-xs text-inkLight"><strong>სდს:</strong> მეტოქე წინ აწვება (მოძრაობს), გამართულ ან ოდნავ მოხრილ დგომშია.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder">
+                  <div class="font-bold text-ink mb-1"><button type="button" class="tech-btn" onclick="openTechnique('ukanmdgom_amosma')">უკანმდგომ ფეხში ამოსმით</button></div>
+                  <p class="text-xs text-inkLight"><strong>სდს:</strong> ოდნავ მოხრილი ნაირსახელიანი დგომი.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder md:col-span-2">
+                  <div class="font-bold text-ink mb-1"><button type="button" class="tech-btn" onclick="openTechnique('amosmuli_shignidan')">ამოსმული შიგნიდან</button> (სახელოსა და საყელოში ჩავლებით)</div>
+                  <p class="text-xs text-inkLight"><strong>სდს:</strong> მოხრილი დგომი ფართოდ გადგმული ფეხებით.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <h4 class="font-bold text-crimson text-sm uppercase tracking-wider">უკან გდებები</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder">
+                  <div class="font-bold text-ink mb-1"><button type="button" class="tech-btn" onclick="openTechnique('ukana_sarma')">უკანა სარმა</button></div>
+                  <p class="text-xs text-inkLight"><strong>სდს:</strong> უკეს მიერ ტორის მიზიდვა, გამართული ნაირსახელიანი დგომი.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder">
+                  <div class="font-bold text-ink mb-1"><button type="button" class="tech-btn" onclick="openTechnique('terfkauri')">ტერფკაური</button></div>
+                  <p class="text-xs text-inkLight"><strong>სდს:</strong> მეტოქის ცალმხრივი დგომი და ფართოდ გადგმული ფეხები.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder">
+                  <div class="font-bold text-ink mb-1"><button type="button" class="tech-btn" onclick="openTechnique('garedan_kauri')">გარედან კაური</button></div>
+                  <p class="text-xs text-inkLight"><strong>სდს:</strong> მოწინააღმდეგის განიერი, ფრონტალური დგომი, მოხრილი ფეხები.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder">
+                  <div class="font-bold text-ink mb-1"><button type="button" class="tech-btn" onclick="openTechnique('kauri_shignidan')">კაური შიგნიდან</button></div>
+                  <p class="text-xs text-inkLight"><strong>სდს:</strong> გამართული დგომი, მოხრილი და ფართოდ გადგმული ფეხები.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder md:col-span-2">
+                  <div class="font-bold text-ink mb-1"><button type="button" class="tech-btn" onclick="openTechnique('tseruli_shignidan')">ცერული შიგნიდან</button></div>
+                  <p class="text-xs text-inkLight"><strong>სდს:</strong> გამართული, მარჯვენა დგომი და ფართოდ გადგმული ფეხები.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <h4 class="font-bold text-crimson text-sm uppercase tracking-wider">თავზემოდან და გადაზნექით გდებები</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder">
+                  <div class="font-bold text-ink mb-1"><button type="button" class="tech-btn" onclick="openTechnique('tavzemodan')">თავზემოდან გდება</button> (ტერფის მუცელზე მიბჯენით)</div>
+                  <p class="text-xs text-inkLight"><strong>სდს:</strong> მოწინააღმდეგის წინ მოძრაობა/მიწოლა, მოხრილი დგომი.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder">
+                  <div class="font-bold text-ink mb-1">გდება გადაზნექით (ხელსა და ტანზე მოვლებით)</div>
+                  <p class="text-xs text-inkLight"><strong>სდს:</strong> მოწინააღმდეგის წინ მოძრაობა საშუალო დგომში.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.5 Ne-waza -->
+          <div id="newaza" class="scroll-mt-24 bg-white rounded-2xl border border-stoneBorder shadow-sm p-6 sm:p-8 space-y-6">
+            <h3 class="text-xl font-bold text-ink border-b border-stone-200 pb-3">ჩოქბჯენში ჭიდაობა (ნე-ვაზა)</h3>
+            <p class="text-sm text-inkLight">ძირითადი ჯგუფებია: <strong>1. შებოჭვები; 2. მტკივნეული ილეთები; 3. მახრჩობელა ილეთები.</strong></p>
+
+            <div>
+              <h4 class="font-bold text-ink mb-3">1. შებოჭვები (ოსაეკომი-ვაზა)</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder">
+                  <button type="button" class="tech-btn text-base" onclick="openTechnique('gverd_shebochva')">შებოჭვები გვერდიდან</button>
+                  <p class="text-xs text-inkLight mt-1">უახლოესი/უშორესი ხელის დაჭერით, ხელზე და ტანზე მოვლებით, უკუშებოჭვები.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder">
+                  <button type="button" class="tech-btn text-base" onclick="openTechnique('jvaredini_shebochva')">ჯვარედინი შებოჭვები</button>
+                  <p class="text-xs text-inkLight mt-1">უშორესი ხელის, საყელოს, ქამრის დაჭერით, ტანზე მოვლებით და უკუშებოჭვები.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder">
+                  <button type="button" class="tech-btn text-base" onclick="openTechnique('tavis_shebochva')">შებოჭვები თავის მხრიდან</button>
+                  <p class="text-xs text-inkLight mt-1">ხელების, კისრის, კალთების ან ქამრის დაჭერით და უკუშებოჭვები.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-paper border border-stoneBorder">
+                  <button type="button" class="tech-btn text-base" onclick="openTechnique('mkhedruli_shebochva')">მხედრული შებოჭვები</button>
+                  <p class="text-xs text-inkLight mt-1">ხელების ჩავლების გარეშე, ორი ხელის, მხრისა და კისრის დაჭერით.</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-ink mb-2">2. მტკივნეული ილეთები (კანსეცუ-ვაზა)</h4>
+              <p class="text-sm text-inkLight">
+                მიზანია მოწინააღმდეგის ხელის გადახრა ან გადაგრეხვა:
+                <button type="button" class="tech-btn" onclick="openTechnique('berketi')">ბერკეტი ხელზე</button>
+                და
+                <button type="button" class="tech-btn" onclick="openTechnique('kvandzi')">კვანძი ხელით</button>.
+              </p>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-ink mb-2">3. მახრჩობელა ილეთები (შიმე-ვაზა)</h4>
+              <p class="text-sm text-inkLight mb-3">იყოფა „სასუნთქ“ და „სისხლის“ (საძილე არტერიების გადაკეტვით, 4-5 წამში მოქმედი) დახრჩობებად:</p>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <button type="button" class="px-3 py-1.5 rounded-lg bg-paper border border-stoneBorder tech-btn" onclick="openTechnique('jvaredini_dakhrchoba')">ჯვარედინი დახრჩობა</button>
+                <button type="button" class="px-3 py-1.5 rounded-lg bg-paper border border-stoneBorder tech-btn" onclick="openTechnique('kaltit_dakhrchoba')">დახრჩობა კიმონოს კალთით</button>
+                <button type="button" class="px-3 py-1.5 rounded-lg bg-paper border border-stoneBorder tech-btn" onclick="openTechnique('tsinamkhrit_dakhrchoba')">დახრჩობა წინამხრით</button>
+                <button type="button" class="px-3 py-1.5 rounded-lg bg-paper border border-stoneBorder tech-btn" onclick="openTechnique('mushtebit_dakhrchoba')">დახრჩობა მუშტებით</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.6 Combinations -->
+          <div id="combinations" class="scroll-mt-24 bg-white rounded-2xl border border-stoneBorder shadow-sm p-6 sm:p-8 space-y-4">
+            <h3 class="text-xl font-bold text-ink border-b border-stone-200 pb-3">ილეთთა კავშირები და კომბინაციები</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-inkLight">
+              <div class="p-4 rounded-xl bg-paper border border-stoneBorder space-y-1.5">
+                <h4 class="font-bold text-ink text-sm">„გდება — მტკივნეული“</h4>
+                <p>• <button type="button" class="tech-btn" onclick="openTechnique('kisruli')">კისრული</button> → <button type="button" class="tech-btn" onclick="openTechnique('berketi')">ბერკეტი წინამხარზე</button></p>
+                <p>• <button type="button" class="tech-btn" onclick="openTechnique('amosmuli_shignidan')">ამოსმული გვერდიდან</button> → ბერკეტი მენჯზე</p>
+                <p>• <button type="button" class="tech-btn" onclick="openTechnique('tsina_sarma')">წინა სარმა</button> → ბერკეტი მენჯზე</p>
+                <p>• <button type="button" class="tech-btn" onclick="openTechnique('tseruli_shignidan')">ცერული გვერდიდან</button> → ბერკეტი მენჯზე</p>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-stoneBorder space-y-1.5">
+                <h4 class="font-bold text-ink text-sm">კომბინაციები „მოგვერდით“</h4>
+                <p>• <button type="button" class="tech-btn" onclick="openTechnique('mogverdi')">მოგვერდი</button> → <button type="button" class="tech-btn" onclick="openTechnique('kauri_shignidan')">კაური შიგნიდან</button></p>
+                <p>• <button type="button" class="tech-btn" onclick="openTechnique('mogverdi')">მოგვერდი</button> → <button type="button" class="tech-btn" onclick="openTechnique('tseruli_shignidan')">ცერული შიგნიდან</button></p>
+                <p>• <button type="button" class="tech-btn" onclick="openTechnique('mogverdi')">მოგვერდი</button> → <button type="button" class="tech-btn" onclick="openTechnique('kisruli')">კისრული</button></p>
+                <p>• <button type="button" class="tech-btn" onclick="openTechnique('mogverdi')">მოგვერდი</button> → <button type="button" class="tech-btn" onclick="openTechnique('amosmuli_shignidan')">ამოსმული</button></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. ინტელექტუალურ-ფსიქოლოგიური მომზადება -->
+        <section id="psychology" class="scroll-mt-20">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-9 h-9 rounded-lg bg-ink text-paper flex items-center justify-center font-bold">4</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">ინტელექტუალურ-ფსიქოლოგიური მომზადება</h2>
+          </div>
+          <div class="bg-white rounded-2xl shadow-sm border border-stoneBorder p-6 sm:p-8 space-y-4 leading-relaxed text-inkLight text-sm sm:text-base">
+            <p>
+              ძიუდო ხელს უწყობს სპორტსმენის ჰარმონიულ განვითარებას, რაც მხოლოდ სწორი და გულმოდგინე აღმზრდელობითი მუშაობის შედეგად მიიღწევა. სპორტსმენის მომზადების პროცესში ერთ-ერთი მნიშვნელოვანი მხარეა თეორიული ცოდნის დაუფლება; იგი სპორტში შემოქმედებითი გამოვლინების გადამწყვეტი პირობაა. ამიტომ ძიუდოისტის ინტელექტუალურ მომზადებაში პირველხარისხოვანი მნიშვნელობა აქვს წვრთნასთან კავშირში ორგანიზებული თეორიული ცოდნის სისტემას, მისი თვითგანათლებისა და შემეცნებითი ინტერესების აღზრდას.
+            </p>
+            <p>
+              აღმზრდელობითი მუშაობის წარმატებითი და გეგმაზომიერი წარმართვისათვის ძიუდოს მასწავლებელი უმოკლეს ვადაში უნდა გაერკვეს აღსაზრდელის ინდივიდუალურ თავისებურებებსა და ხასიათში, განსაზღვროს მისი აღქმის უნარი, შეგნების დონე და მოტივები. ეს საშუალებას მისცემს აღმზრდელს სწორად გადაჭრას საწვრთნელი პროცესის დროს წარმოქმნილი პრობლემები, კერძოდ: მომეტებული ამპარტავნობის, პატივმოყვარეობისა და თავმოყვარეობის გრძნობის დაძლევის გზები და ა.შ.
+            </p>
+            <p>
+              ძიუდოში აღმზრდელობითი მუშაობის უმთავრეს ამოცანას წარმოადგენს სპორტსმენთა მიერ სარეალიზაციო, მიზანმიმართული და ქმედითი გადაწყვეტილებების მიღებისაკენ სწრაფვა, რისთვისაც წვრთნის პროცესში იყენებენ ფიზიკური დატვირთვების ზრდას და გართულებული დამატებითი სიძნელეების ჩართვას. ცხადია, რომ რამდენადაც მნიშვნელოვანია სიძნელე, იმდენად გულმოდგინედაა საჭირო მისი დაძლევისათვის მომზადება.
+            </p>
+          </div>
+        </section>
+
+        <!-- 5. ტექნიკის ცნობარი (No Illustrations) -->
+        <section id="glossary" class="scroll-mt-20">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-crimson text-white flex items-center justify-center font-bold">5</span>
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">ტექნიკის ცნობარი</h2>
+                <p class="text-sm text-stone-500">დააჭირეთ ბარათს დეტალური განმარტების სანახავად</p>
+              </div>
+            </div>
+            <input type="text" id="glossarySearch" placeholder="მოძებნეთ ილეთი..."
+              class="w-full sm:w-72 bg-white text-ink placeholder-stone-400 text-sm rounded-xl px-4 py-2.5 border border-stoneBorder focus:outline-none focus:ring-2 focus:ring-crimson shadow-sm">
+          </div>
+
+          <div id="glossaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          <p id="noResultsMsg" class="hidden text-center py-8 text-stone-500 font-medium">მოთხოვნილი ილეთი ვერ მოიძებნა.</p>
+        </section>
+
+      </div>
+
+      <!-- Footer -->
+      <footer class="mt-16 bg-ink text-stone-400 py-8 px-6 text-center text-xs border-t border-stone-800">
+        <p class="text-paper font-semibold mb-1">ძიუდოს სასწავლო პროგრამა — VIII კლასი</p>
+        <p>ტექსტური და ინტერაქტიული სასწავლო-მეთოდური დოკუმენტი</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Text-only Technique Modal -->
+  <div id="techModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-animate border border-stoneBorder">
+      <div class="sticky top-0 bg-ink text-paper px-6 py-4 flex items-center justify-between rounded-t-2xl z-10">
+        <div>
+          <span id="modalCategory" class="text-[11px] uppercase tracking-wider font-bold text-red-300"></span>
+          <h3 id="modalTitle" class="text-xl font-extrabold leading-tight"></h3>
+          <p id="modalJapanese" class="text-xs text-stone-300 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeModal()" class="px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm font-bold" aria-label="დახურვა">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="bg-paper border border-stoneBorder rounded-xl p-4">
+          <span class="font-bold text-ink text-xs uppercase tracking-wider block mb-1">სასტარტო დინამიური სიტუაცია (სდს)</span>
+          <p id="modalSds" class="text-sm text-inkLight leading-relaxed"></p>
+        </div>
+        <div class="bg-paper border border-stoneBorder rounded-xl p-4">
+          <span class="font-bold text-ink text-xs uppercase tracking-wider block mb-1">შესრულების ტექნიკა</span>
+          <p id="modalDesc" class="text-sm text-inkLight leading-relaxed"></p>
+        </div>
+        <div class="bg-red-50 border border-red-200 rounded-xl p-4">
+          <span class="font-bold text-crimson text-xs uppercase tracking-wider block mb-1">დაცვის ხერხები</span>
+          <p id="modalDefense" class="text-sm text-inkLight leading-relaxed"></p>
+        </div>
+        <div class="flex justify-end pt-2">
+          <button type="button" onclick="closeModal()" class="px-5 py-2 rounded-xl bg-ink hover:bg-stone-800 text-paper text-sm font-semibold transition">
+            დახურვა
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const navSections = [
+      { id: 'intro', label: '1. შესავალი' },
+      { id: 'curriculum', label: '2. VIII კლასის პროგრამა' },
+      { id: 'stances', label: '3.1 დგომები და დისტანციები' },
+      { id: 'ukemi', label: '3.2 ვარდნის ტექნიკა (6)' },
+      { id: 'grips', label: '3.3 ჩავლებები და პრინციპები' },
+      { id: 'standing', label: '3.4 დგომში ჭიდაობა' },
+      { id: 'newaza', label: '3.5 ჩოქბჯენში ჭიდაობა' },
+      { id: 'combinations', label: '3.6 კომბინაციები' },
+      { id: 'psychology', label: '4. ფსიქოლოგიური მომზადება' },
+      { id: 'glossary', label: '5. ტექნიკის ცნობარი' },
+    ];
+
+    function renderNav(containerId, closeOnClick) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = navSections.map(item =>
+        `<a href="#${item.id}" class="block px-3 py-2 rounded-lg text-stone-300 hover:text-white hover:bg-stone-800 transition ${closeOnClick ? 'mobile-nav-link' : ''}">${item.label}</a>`
+      ).join('');
+    }
+    renderNav('desktopNavLinks', false);
+    renderNav('mobileNavLinks', true);
+
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+    document.getElementById('drawerBackdrop').addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+    });
+
+    const techniques = [
+      { id: 'mogverdi', name: 'მოგვერდი', jp: 'ო-გოში (O-goshi)', category: 'წინ გდება',
+        sds: 'მეტოქის გამართული ან ოდნავ მოხრილი დგომი და მისი მოძრაობა ან მიწოლა წინ.',
+        desc: 'სრულდება სახელოს შუა ნაწილში ქვემოდან ჩავლებით და ტანზე მოვლებით. ტორი ტრიალდება ზურგით უკესკენ, ჩაჯდება და თეძოთი აგდებს მეტოქეს წინ.',
+        defense: 'ნაბიჯი მოწინააღმდეგის თეძოს უკან; ჩაჯდომი და უკან გაზნექი; ჩავლებისაგან განთავისუფლება.' },
+      { id: 'kisruli', name: 'კისრული', jp: 'სეოი-ნაგე (Seoi-nage)', category: 'წინ გდება',
+        sds: 'დაბალ, მოხრილ დგომში მყოფი მოწინააღმდეგის წინ მოძრაობა ან მიწოლა.',
+        desc: 'ტორი უძვრება უკეს იღლიის ქვეშ, ცალ ხელს უსვამს მხარზე ან ერთსახელიან ხელზე გადავლებით ასრულებს ვარდნაში გდებას.',
+        defense: 'შებრუნების დროს ტორის ზურგზე ხელის მიბჯენა; ტორის ზურგს უკან ნაბიჯის გადადგმა.' },
+      { id: 'tsina_sarma', name: 'წინა სარმა', jp: 'ტაი-ოტოში (Tai-otoshi)', category: 'წინ გდება',
+        sds: 'მეტოქე წინ აწვება (მოძრაობს), გამართულ ან ოდნავ მოხრილ დგომშია.',
+        desc: 'ტორი უდგამს ფეხს წინ და ხელების ძლიერი მოქაჩვით აგდებს უკეს საკუთარ ფეხზე გადაბიჯებით.',
+        defense: 'ფეხის გადადგმა ტორის შემტევ ფეხს ზემოთ; ჩაჯდომა და დაჭერილი ხელის განთავისუფლება.' },
+      { id: 'ukanmdgom_amosma', name: 'უკანმდგომ ფეხში ამოსმა', jp: 'ჰარაი-გოში (Harai-goshi)', category: 'წინ გდება',
+        sds: 'ოდნავ მოხრილი ნაირსახელიანი დგომი.',
+        desc: 'ტორი ტრიალდება მეტოქესთან ზურგით და მუშა ფეხის ძლიერი ამოსმით აგდებს უკეს წინ.',
+        defense: 'ტორის შემობრუნების მომენტში ფეხების მოხრა და ტანის უკან გადაწევა; მარჯვენა ხელის ჩამოქნევა.' },
+      { id: 'amosmuli_shignidan', name: 'ამოსმული შიგნიდან', jp: 'უჩი-მატა (Uchi-mata)', category: 'წინ გდება',
+        sds: 'მოხრილი დგომი ფართოდ გადგმული ფეხებით.',
+        desc: 'სახელოს შუა ნაწილსა და საყელოში ჩავლებით ტორი აწვება მეტოქეს წინ და ფეხს შიგნიდან ამოუსვამს ბარძაყზე.',
+        defense: 'ჩაჯდომა და ტანის უკან გადაზნექა; წონის მარჯვენა ფეხზე გადატანით აქნეული ფეხის ნეიტრალიზება.' },
+      { id: 'ukana_sarma', name: 'უკანა სარმა', jp: 'ო-სოტო-გარი (O-soto-gari)', category: 'უკან გდება',
+        sds: 'უკეს მიერ ტორის მიზიდვა, გამართული ნაირსახელიანი დგომი.',
+        desc: 'ტორი გადააქვს უკეს სიმძიმე საყრდენ ფეხზე და უკნიდან ძლიერი მოქნევით ცელავს მას.',
+        defense: 'დასაცავი ფეხის უკან გადადგმა; ტანის წინ დახრა; ხელებით მარცხნივ-ქვევით გადაწევა.' },
+      { id: 'terfkauri', name: 'ტერფკაური', jp: 'დე-აში-ბარაი (De-ashi-barai)', category: 'უკან გდება',
+        sds: 'მეტოქის ცალმხრივი დგომი და ფართოდ გადგმული ფეხები.',
+        desc: 'ტორი ასრულებს ზუსტ დროულ გამოცელვას მეტოქის წინმდგომ ტერფზე მისი ნაბიჯის გადადგმისას.',
+        defense: 'შეტევის დაწყების მომენტში იმ ფეხის უკან გადადგმა; ხელის კვრა და ტანის წინ დახრა.' },
+      { id: 'garedan_kauri', name: 'გარედან კაური', jp: 'ო-სოტო-გაკე (O-soto-gake)', category: 'უკან გდება',
+        sds: 'მოწინააღმდეგის განიერი, ფრონტალური დგომი, მოხრილი ფეხები.',
+        desc: 'სახელოს შუა ნაწილისა და კიმონოს ჭრილში ჩავლებით ტორი გარედან კაურს ადებს მეტოქის წვივს.',
+        defense: 'წვივის გარედან კაურის უშუალო დაცვები; ტანის წინ გადაზნექა და ხელის კვრა.' },
+      { id: 'kauri_shignidan', name: 'კაური შიგნიდან', jp: 'კო-უჩი-გაკე (Ko-uchi-gake)', category: 'უკან გდება',
+        sds: 'გამართული დგომი, მოხრილი და ფართოდ გადგმული ფეხები.',
+        desc: 'ტორი შიგნიდან გამოდებს ფეხს უკეს საყრდენ ფეხზე და უკან-გვერდზე აქცევს მას.',
+        defense: 'დამხვედრი ფეხის უკან გადადგმა ან შემტევი ფეხის ზემოდან გადაბიჯება; წინ დახრა.' },
+      { id: 'tseruli_shignidan', name: 'ცერული შიგნიდან', jp: 'ო-უჩი-გარი (O-uchi-gari)', category: 'უკან გდება',
+        sds: 'გამართული, მარჯვენა დგომი და ფართოდ გადგმული ფეხები.',
+        desc: 'ტორი შიგნიდან ცელავს უკეს ფეხს წინა-უკანა მიმართულებით წონასწორობიდან გამოყვანით.',
+        defense: 'დამხვედრი ფეხის გადადგმა ტორის მუშა ფეხის ზემოდან; სიმძიმის გადატანა და წინ მოხრა.' },
+      { id: 'tavzemodan', name: 'თავზემოდან გდება', jp: 'ტომოე-ნაგე (Tomoe-nage)', category: 'გადაზნექით / თავზემოდან',
+        sds: 'მოწინააღმდეგის წინ მოძრაობა ან მიწოლა და მოხრილი დგომი.',
+        desc: 'ტორი ეცემა ზურგზე, ტერფს ადგამს უკეს მუცელზე და აგდებს მას საკუთარ თავს ზემოდან.',
+        defense: 'ტანის გამართვა და ჩაჯდომა; გვერდით შემობრუნება; შემტევი ფეხის მოგერიება ხელით.' },
+      { id: 'gverd_shebochva', name: 'შებოჭვა გვერდიდან', jp: 'კესა-გატამე (Kesa-gatame)', category: 'შებოჭვა',
+        sds: 'უკე ზურგზე წევს ტატამზე.',
+        desc: 'ტორი იჭერს მეტოქის უახლოეს ხელსა და კისერს და მკერდით აკონტროლებს მის გვერდით ნაწილს.',
+        defense: 'ფეხებით მოწინააღმდეგის ფეხის დაჭერა; შემორბენით წასვლა; უკუგადაგორება.' },
+      { id: 'jvaredini_shebochva', name: 'ჯვარედინი შებოჭვა', jp: 'იოკო-შიჰო-გატამე (Yoko-shiho-gatame)', category: 'შებოჭვა',
+        sds: 'უკე ზურგზე წევს, ტორი გვერდიდან უახლოვდება.',
+        desc: 'ტორი ჯვარედინად აწვება უკეს მკერდზე, აკონტროლებს ქამარსა და საყელოს ან უშორეს ხელს.',
+        defense: 'მუცელზე გადაბრუნება ხიდზე დადგომის შემდეგ; ფეხის ჩაჭერა.' },
+      { id: 'tavis_shebochva', name: 'შებოჭვა თავის მხრიდან', jp: 'კამი-შიჰო-გატამე (Kami-shiho-gatame)', category: 'შებოჭვა',
+        sds: 'ტორი მოთავსებულია უკეს თავთან.',
+        desc: 'ტორი იჭერს უკეს ხელებსა და ქამარს/კალთებს და მკერდით უბლოკავს მხრებს.',
+        defense: 'ხიდზე დადგომით მუცელზე გადაბრუნება; დაჭერილი ხელის მხარეს გადაბრუნება.' },
+      { id: 'mkhedruli_shebochva', name: 'მხედრული შებოჭვა', jp: 'ტატე-შიჰო-გატამე (Tate-shiho-gatame)', category: 'შებოჭვა',
+        sds: 'ტორი მოთავსებულია ზურგზე მწოლიარე უკეზე ზემოდან.',
+        desc: 'ტორი აკონტროლებს უკეს მხრებსა და კისერს ან ორივე ხელს ზედა პოზიციიდან.',
+        defense: 'ხიდი და გვერდზე გადაბრუნება; ფეხის ამოჭერა.' },
+      { id: 'berketi', name: 'ბერკეტი ხელზე', jp: 'უდე-ჰიშიგი-ჯუჯი-გატამე (Juji-gatame)', category: 'მტკივნეული ილეთი',
+        sds: 'უკეს ხელი გამოჭერილია ჩოქბჯენში.',
+        desc: 'სრულდება წინამხარზე, ბარძაყზე ან მენჯზე მიბჯენით ხელის იდაყვის სახსარში გადახრით.',
+        defense: 'ხელის სწრაფი ჩაკეტვა საკუთარ კიმონოზე და იდაყვის მოხრა.' },
+      { id: 'kvandzi', name: 'კვანძი ხელით', jp: 'უდე-გარამი (Ude-garami)', category: 'მტკივნეული ილეთი',
+        sds: 'უკეს ხელი მოხრილია იდაყვში.',
+        desc: 'ხელის გადაგრეხვა მტკივნეული კვანძით ზემოთ ან ქვემოთ შებოჭვის პოზიციიდან.',
+        defense: 'ხელის გაშლა ან სხეულის შემობრუნება მტკივნეული მხარისკენ.' },
+      { id: 'jvaredini_dakhrchoba', name: 'ჯვარედინი დახრჩობა', jp: 'ჯუჯი-ჯიმე (Juji-jime)', category: 'მახრჩობელა ილეთი',
+        sds: 'ტორი აკონტროლებს უკეს ორივე კალთას.',
+        desc: 'სრულდება ხელების გადაჯვარედინებით (ხელისგულებით ზევით, ქვევით ან შერეულად) საძილე არტერიებზე.',
+        defense: 'ორივე ხელით შემტევი ხელის გადაწევა და ნიკაპის ქვემოთ დაწევა.' },
+      { id: 'kaltit_dakhrchoba', name: 'დახრჩობა კიმონოს კალთით', jp: 'ოკური-ერი-ჯიმე (Okuri-eri-jime)', category: 'მახრჩობელა ილეთი',
+        sds: 'ტორი უკეს უკნიდან ან თავის მხრიდან უტევს.',
+        desc: 'კიმონოს კალთის დაჭიმვით იბლოკება სასუნთქი ან საძილე არტერიები.',
+        defense: 'ხელების ჩავლება საკუთარ კალთაზე და თავისუფალ მხარეს გადაბრუნება.' },
+      { id: 'tsinamkhrit_dakhrchoba', name: 'დახრჩობა წინამხრით', jp: 'ჰადაკა-ჯიმე (Hadaka-jime)', category: 'მახრჩობელა ილეთი',
+        sds: 'უკეს ზურგი გახსნილია.',
+        desc: 'წინამხრის ყელზე მიბჯენით და მეორე ხელით გაძლიერებით ხდება ზეწოლა.',
+        defense: 'წინამხრის დაჭერა და ნიკაპის მკერდზე მიბჯენა.' },
+      { id: 'mushtebit_dakhrchoba', name: 'დახრჩობა მუშტებით', jp: 'სოდეს-კურუმა-ჯიმე (Sode-guruma-jime)', category: 'მახრჩობელა ილეთი',
+        sds: 'ორ კალთაში ჩავლება დგომში ან ჩოქბჯენში.',
+        desc: 'ორივე ხელისგულით ზემოთ ან ქვემოთ ჩავლებით მუშტებით ხდება კისრის ბლოკირება.',
+        defense: 'შემტევი ხელის გვერდზე გადაწევა და დისტანციის გაზრდა.' }
+    ];
+
+    function renderGlossary(filter) {
+      const grid = document.getElementById('glossaryGrid');
+      const noMsg = document.getElementById('noResultsMsg');
+      const q = (filter || '').trim().toLowerCase();
+      const filtered = techniques.filter(t =>
+        t.name.toLowerCase().includes(q) ||
+        t.jp.toLowerCase().includes(q) ||
+        t.category.toLowerCase().includes(q)
+      );
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        noMsg.classList.remove('hidden');
+        return;
+      }
+      noMsg.classList.add('hidden');
+      grid.innerHTML = filtered.map(t => `
+        <button type="button" onclick="openTechnique('${t.id}')" class="text-left bg-white rounded-2xl border border-stoneBorder shadow-sm hover:border-crimson hover:shadow-md transition p-5 flex flex-col">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-crimson">${t.category}</span>
+          <h3 class="font-extrabold text-ink text-base mt-1">${t.name}</h3>
+          <p class="text-xs text-stone-500 mt-0.5">${t.jp}</p>
+          <p class="text-xs text-inkLight mt-2.5 leading-relaxed">${t.desc}</p>
+          <span class="mt-auto pt-3 text-xs font-bold text-blue-700">დეტალური განმარტება →</span>
+        </button>
+      `).join('');
+    }
+    renderGlossary('');
+
+    const glossarySearch = document.getElementById('glossarySearch');
+    const sidebarSearch = document.getElementById('sidebarSearch');
+    glossarySearch.addEventListener('input', e => {
+      sidebarSearch.value = e.target.value;
+      renderGlossary(e.target.value);
+    });
+    sidebarSearch.addEventListener('input', e => {
+      glossarySearch.value = e.target.value;
+      renderGlossary(e.target.value);
+    });
+    sidebarSearch.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        document.getElementById('glossary').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    const modal = document.getElementById('techModal');
+    window.openTechnique = function(id) {
+      const t = techniques.find(item => item.id === id);
+      if (!t) return;
+      document.getElementById('modalCategory').textContent = t.category;
+      document.getElementById('modalTitle').textContent = t.name;
+      document.getElementById('modalJapanese').textContent = t.jp;
+      document.getElementById('modalSds').textContent = t.sds;
+      document.getElementById('modalDesc').textContent = t.desc;
+      document.getElementById('modalDefense').textContent = t.defense;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeModal = function() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    modal.addEventListener('click', e => {
+      if (e.target === modal) window.closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) window.closeModal();
+    });
+  </script>
+</body>
+</html>
